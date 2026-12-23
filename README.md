@@ -152,4 +152,4 @@ Writing to AL changed only the last byte of RAX. In the array, each number took 
 
 ## Acknowledgment
 
-I used ChatGPT to help with assembly code, debugging and drafting this report.
+I used ChatGPT to help drafting this report.
