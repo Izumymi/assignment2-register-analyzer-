@@ -140,17 +140,16 @@ I used `0x3C` (00111100) and `0x0F` (00001111).
 1. Open `src/register_analyzer.asm` in SASM.
 2. Select NASM and x64 mode.
 3. Press F9 to build and run.
-4. Press F5 to start debugging.
-5. Use `si` to execute instructions one by one.
-6. Use `info registers` to check registers and flags.
-7. After 45 instructions from main, use `x/5gd &direct_result` and `x/4xb &and_result` to check memory.
+4. Set breakpoints on lines 75, 79 and 83, then press F5 to start debugging.
+5. Use `continue` to reach each breakpoint. Check the results with `info registers rax eflags`, `info registers ax eflags` and `info registers al eflags`, respectively.
+6. At the third breakpoint, use `si 12` to finish the bitwise operations. Check memory with `x/5gd &direct_result` and `x/4xb &and_result`.
 
 ## G. Reflection
 
-I learned how different parts of a register work together and how to access array elements using offsets.
+I had trouble entering debugger commands and restarted SASM. At the first breakpoint, I saw zero in RAX before the highlighted instruction ran. The result came from the previous instruction, which subtracted 25 from 25.
 
-The debugger helped me understand why signed and unsigned numbers can give different results. I also found bitwise operations easier to understand when looking at binary numbers.
+Writing to AL changed only the last byte of RAX. In the array, each number took eight bytes, so an offset of 16 bytes gave me the third number. I also saw how AND can extract part of a byte. Applying the mask `0x0F` to `0x3C` kept the lowest four bits and gave `0x0C`.
 
-One difficulty I had was using the debugger because sometimes I could not enter commands and had to restart SASM.
+## Acknowledgment
 
-I also learned that AND can be used to check specific bits in a number.
+I used ChatGPT to help with assembly code, debugging and drafting this report.
